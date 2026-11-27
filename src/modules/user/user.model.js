@@ -1,5 +1,4 @@
 import mongoose,{Schema} from "mongoose";
-import { email, lowercase, minLength, trim } from "zod";
 
 const UserSchema = new Schema({
     name:{

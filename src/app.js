@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import userRouter from './modules/user/user.route.js';
 
 const app = express();
 
@@ -11,5 +12,7 @@ app.use(cors())
 app.get('/',(req, res)=>{
     res.send("Ok, Project Management Server is running")
 })
+
+app.use('/api/v1/auth',userRouter)
 
 export default app;
