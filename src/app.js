@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import userRouter from './modules/user/user.route.js';
+import projectRouter from './modules/project/project.route.js';
 
 const app = express();
 
@@ -14,5 +15,6 @@ app.get('/',(req, res)=>{
 })
 
 app.use('/api/v1/auth',userRouter)
+app.use('/api/v1',projectRouter)
 
 export default app;

@@ -11,6 +11,10 @@ export const finduserByEmail = async (email) => {
     return await User.findOne({ email: email });
 }
 
+export const finduserById = async (id) => {
+    return await User.findById(id);
+}
+
 export const hashPassword = async (password) => {
     return await bcrypt.hash(password, 12);
 }
