@@ -1,5 +1,7 @@
 import { User } from "./user.model.js";
 import bcrypt from "bcryptjs";
+import jwt from 'jsonwebtoken';
+import { SECRET } from "../../config/env.js";
 
 export const signUpUserRepo = async (userData) => {
     return await User.create(userData);
@@ -13,7 +15,10 @@ export const hashPassword = async (password) => {
     return await bcrypt.hash(password, 12);
 }
 
-export const comparePassword = async (password, email) => {
-    const user = await finduserByEmail(email)
-    return await bcrypt.compare(password, user.password)
+export const comparePassword = async (password, hashedPassword) => {
+    return await bcrypt.compare(password, hashedPassword)
+}
+
+export const tokenCreate = async (payload)=>{
+    return jwt.sign(payload, SECRET, {expiresIn:'1d'} )
 }
