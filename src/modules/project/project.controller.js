@@ -43,7 +43,7 @@ export const projectDeleteController = async (req, res) => {
         const result = await projectDeleteService(projectId);
         return res.status(200).json({
             success: true,
-            message: "Project is deleted successfuly!",
+            message: "Project is deleted successfuly! and Associated tasks also deleted",
             data: result
         })
     } catch (error) {
@@ -58,7 +58,8 @@ export const projectDeleteController = async (req, res) => {
 
 export const projectAllUserController = async (req, res) => {
     try {
-        const { userId } = req.params;
+        // const { userId } = req.params;
+        const userId = req.user.id || req.user._id;
         const result = await projectAllUserService(userId);
         return res.status(200).json({
             success: true,

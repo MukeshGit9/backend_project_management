@@ -1,7 +1,7 @@
-import { comparePassword, finduserByEmail, hashPassword, signUpUserRepo, tokenCreate } from "./user.repo.js";
+import { comparePassword, findUserByEmail, hashPassword, signUpUserRepo, tokenCreate } from "./user.repo.js";
 
 export const signUpUserService = async (userData) => {
-    const exist = await finduserByEmail(userData.email)
+    const exist = await findUserByEmail(userData.email)
     if (exist) {
         throw new Error("User already exist")
     }
@@ -10,7 +10,7 @@ export const signUpUserService = async (userData) => {
 }
 
 export const loginUserService = async (loginData) => {
-    const exist = await finduserByEmail(loginData.email);
+    const exist = await findUserByEmail(loginData.email);
     if (!exist) {
         throw new Error("Email not exist");
     }

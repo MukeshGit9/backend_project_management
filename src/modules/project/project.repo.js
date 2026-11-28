@@ -1,3 +1,4 @@
+import Task from "../task/task.model.js";
 import Project from "./project.model.js";
 
 export const findProjectById = async (id) => {
@@ -25,5 +26,6 @@ export const updateProject = async (id, projectData) => {
 }
 
 export const deleteProject = async (id) => {
+    await Task.deleteMany({ projectId:id });
     return await Project.findByIdAndDelete(id)
 }
