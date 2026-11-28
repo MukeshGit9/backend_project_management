@@ -26,6 +26,7 @@ export const loginUserController = async (req, res) => {
             success: true,
             message: "User loged in successfuly!",
             data: {
+                id: result.id,
                 name: result.name,
                 email: result.email,
                 token: result.token
@@ -35,7 +36,7 @@ export const loginUserController = async (req, res) => {
         console.error("Error occur when login user");
         return res.status(400).json({
             success: false,
-            message: "User not Log in",
+            message: "User not Exist",
             error: error.message
         })
     }

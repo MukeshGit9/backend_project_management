@@ -4,7 +4,11 @@ import jwt from 'jsonwebtoken';
 import { SECRET } from "../../config/env.js";
 
 export const signUpUserRepo = async (userData) => {
-    return await User.create(userData);
+    const user = await User.create(userData);
+
+    const { password, ...userWithoutPassword } = user.toObject();
+
+    return userWithoutPassword;
 }
 
 export const findUserByEmail = async (email) => {
@@ -23,6 +27,6 @@ export const comparePassword = async (password, hashedPassword) => {
     return await bcrypt.compare(password, hashedPassword)
 }
 
-export const tokenCreate = async (payload)=>{
-    return jwt.sign(payload, SECRET, {expiresIn:'1d'} )
+export const tokenCreate = async (payload) => {
+    return jwt.sign(payload, SECRET, { expiresIn: '1d' })
 }

@@ -5,7 +5,7 @@ import { loginUserController, signUpUserController } from "./user.controller.js"
 
 const router = Router();
 
-router.post('/signup',  payloadValidate(userSchema), signUpUserController);
-router.post('/login', payloadValidate(loginSchema), loginUserController);
+router.post('/auth/signup',  payloadValidate(userSchema), signUpUserController);
+router.post('/auth/login', payloadValidate(loginSchema), loginUserController);
 
 export default router;

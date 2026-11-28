@@ -15,7 +15,7 @@ app.get('/', (req, res) => {
     res.send("Ok, Project Management Server is running")
 })
 
-app.use('/api/v1/auth', userRouter)
+app.use('/api/v1', userRouter)
 app.use('/api/v1', projectRouter)
 app.use('/api/v1', taskRouter)
 

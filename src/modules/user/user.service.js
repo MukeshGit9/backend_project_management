@@ -19,6 +19,6 @@ export const loginUserService = async (loginData) => {
         throw new Error("Password is wrong")
     }
     const token = await tokenCreate({ id: exist._id, email: exist.email });
-    const user = { name: exist.name, email: exist.email, token };
+    const user = { id: exist._id, name: exist.name, email: exist.email, token };
     return user
 }
