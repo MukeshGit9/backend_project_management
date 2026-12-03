@@ -62,9 +62,8 @@ export const taskDeleteController = async (req, res) => {
 export const taskAllUserController = async (req, res) => {
     try {
         const { projectId } = req.params;
-        const {status, dueDate} = req.query;
-        console.log("---filter", status, dueDate)
-        const result = await taskAllTasksService(projectId,{status, dueDate});
+        const {search, status, dueDate} = req.query;
+        const result = await taskAllTasksService(projectId,{search, status, dueDate});
         return res.status(200).json({
             success: true,
             message: "All Tasks fetched successfuly!",

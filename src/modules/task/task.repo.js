@@ -1,3 +1,4 @@
+import { deleteProject } from "../project/project.repo.js";
 import Task from "./task.model.js"
 
 
@@ -5,10 +6,18 @@ export const findTaskById = async (id) => {
     return await Task.findById(id)
 }
 
+
+
 export const getAllTasksByProjectId = async (projectId, filters = {}) => {
     const query = { projectId };
     if (filters.status) {
         query.status = filters.status;
+    }
+    const text = filters.search;
+    console.log("text outer------------------------------->", text)
+    if (text ) {
+        console.log("text inner------------------------------->", text)
+        query.title = { $regex: text, $options: 'i' }
     }
     if (filters.dueDate) {
         const date = new Date(`${filters.dueDate}T00:00:00.000Z`);
@@ -42,5 +51,12 @@ export const updateTask = async (id, taskData) => {
 }
 
 export const deleteTask = async (id) => {
-    return await Task.findByIdAndDelete(id)
+    const deletedTask = await Task.findByIdAndDelete(id);
+
+    const allTasks = await getAllTasksByProjectId(deletedTask.projectId);
+    if (allTasks.length === 0) {
+        await deleteProject(deletedTask.projectId)
+        return deletedTask;
+    }
+    return deletedTask;
 }
